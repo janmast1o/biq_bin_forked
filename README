@@ -1,8 +1,9 @@
 # --------------------------------------------------------------------------
 #   BiqBin: a solver for max-cut and unconstrained binary QP
 #
-#   Copyright (C) 2021 The BiqBin project funded by FWF (I 3199-N31) and
-#                      ARRS (P2-0162)
+#   Copyright (C) 2021  The BiqBin project funded by FWF (I 3199-N31) and
+#                       ARRS (P2-0162)
+#   Copyright (C) 2024  Melanie Siebenhofer
 #
 #   This program is the implementation of the algorithm presented in:
 #
