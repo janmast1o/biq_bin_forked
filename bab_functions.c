@@ -334,14 +334,20 @@ void worker_Bab_Main(MPI_Datatype BabSolutiontype, MPI_Datatype BabNodetype, int
 
 /* print solution 0-1 vector */
 void printSolution(FILE *file) {
-
-    fprintf(file, "\t\t\"OneSideOfTheCut\": ( ");
+    int counter = 0;
+    fprintf(file, "\t\t\"OneSideOfTheCut\": [");
     for (int i = 0; i < BabPbSize; ++i) {
         if (BabSol->X[i] == 1) {
-            fprintf(file, "%d ", i + 1);
+            counter++;
+            if (counter == 1){
+                fprintf(file, "%d", i + 1);
+            }
+            else{
+                fprintf(file, ", %d", i + 1);
+            }
         }
     }
-    fprintf(file, ")\n");
+    fprintf(file, "],\n");
 }
 
 
@@ -361,8 +367,8 @@ void printFinalOutput(FILE *file, int num_nodes, const char* solutionType) {
 	fprintf(file, "\t\t\"SolutionType\": \"%s\",\n", solutionType);
     fprintf(file, "\t\t\"Solution\": %.0lf,\n", Bab_LBGet());
     printSolution(file);
-    fprintf(file, "\t\t\"BabNodes\": %d\n", num_nodes);
-    fprintf(file, "\t\t\"RootBound\": %.2lf\n", root_bound);
+    fprintf(file, "\t\t\"BabNodes\": %d,\n", num_nodes);
+    fprintf(file, "\t\t\"RootBound\": %.2lf,\n", root_bound);
     fprintf(file, "\t\t\"MaxWorkersUsed\": %d\n", num_workers_used);
     fprintf(file, "\t},\n");
     fprintf(file, "\t\"ObjectMD\": {\n");

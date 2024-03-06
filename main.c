@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <mpi.h>
+#include <stddef.h>
 
 #include "biqbin.h"  
 
@@ -13,11 +14,21 @@ extern FILE *output;
 
 int num_workers_used = 0;
 
-int main(int argc, char **argv) {
+extern BabSolution *BabSol;
 
+int main(int argc, char **argv) {
+    
     /*******************************************************
     *********** BRANCH & BOUND: PARALLEL ALGORITHM ********
     ******************************************************/
+
+    // check whether lower bound is provided
+    int lb = 0;
+    int lb_provided = argc==7 ? 1 : 0;
+    if(lb_provided){
+        lb = atoi(argv[6]);
+        argc--;
+    }
 
     // number of processes = master + workers
     int numbWorkers;
@@ -92,7 +103,20 @@ int main(int argc, char **argv) {
 
         // only master evaluates the root node
         // and places it in priority queue if not able to prune
-        over = Init_PQ();   
+        over = Init_PQ();
+        if(!over && lb_provided){
+            if(Bab_LBGet() < lb){
+                Bab_LBUpd(lb, BabSol); // change lower bound to lb but let the cut unchanged
+                BabNode *node = Bab_PQPop(); // pop (already solved) root node from queue
+                if(node->upper_bound <= lb + 1){ // if we can prune root node
+                    free(node);
+                    over = -1;                     // change return flag from Init_PQ
+                }
+                else{
+                    Bab_PQInsert(node);           // return root node to queue
+                }
+            }
+        }
 
 		// broadcast diff
 		if (params.use_diff)
@@ -260,8 +284,14 @@ int main(int argc, char **argv) {
 		extern int stopped;
 
 	    if (!stopped) {
-        	printFinalOutput(stdout,Bab_numEvalNodes(),"Optimal");
-        	printFinalOutput(output,Bab_numEvalNodes(),"Optimal");
+            if(!lb_provided){
+                printFinalOutput(stdout,Bab_numEvalNodes(),"Optimal");
+                printFinalOutput(output,Bab_numEvalNodes(),"Optimal");
+            }
+            else{
+                printFinalOutput(stdout,Bab_numEvalNodes(),"Provided Bound - Optimal");
+                printFinalOutput(output,Bab_numEvalNodes(),"Provided Bound - Optimal");
+            }
 	    }
 	 	else {
 			printFinalOutput(stdout,Bab_numEvalNodes(),"Approximate");

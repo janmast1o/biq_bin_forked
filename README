@@ -25,6 +25,32 @@
 #   along with this program. If not, see https://www.gnu.org/licenses/.
 # ==========================================================================
 
+
+*****************************************************************
+Adaptation in Makefile
+*****************************************************************
+
+provide path to OpenBLAS on line 12.
+
+
+*****************************************************************
+Run the Code
+*****************************************************************
+
+To execute biqbin an installation of mpich is required.
+
+To execute run_BiqBin.sh provide paths to this directory and to a Mosek
+installation on lines 15--16.
+
+Command to run the max cut solver on numbercores many cores with a provided
+lower bound:
+> mpirun -n numbercores biqbin instancefilepath paramfilepath instancename infostart infotemp lowerbound
+For example
+> mpirun -n 4 biqbin ./Instances/examplegraph.dat params example 5 30 42
+solves the max cut problem on the graph stored in ./Instances/examplegraph on 4 processors (with 3 workers),
+uses the standard parameter file params, and writes a first output after 5 seconds and temporary solution files
+every 30 seconds to the folder ./Instances. The provided initial lower bound is 42.
+
 *****************************************************************
 Explanation of BiqBin parameters (default values are in biqbin.h)
 *****************************************************************

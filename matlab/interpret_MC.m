@@ -50,7 +50,7 @@ end
 % read 6th line for optimum cut
 line = fgetl(fid);
 line = strtrim(line);
-ex = extractBetween(line,': ( ', ' )');
+ex = extractBetween(line,': [', ']');
 cut_index = str2num(cell2mat(ex));
 
 % read 13th line for number of original vertices + 1
