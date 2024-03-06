@@ -5,8 +5,8 @@
 #SBATCH --output=output_file.txt
 #SBATCH --error=error_file.txt
 
-unset LD_PRELOAD
-source setupenv.sh
+#unset LD_PRELOAD
+#source setupenv.sh
 
-mpirun -n 24 biqbin ./matlab/data/$1 params $2 5 30
+mpirun -n 4 ./biqbin ./matlab/data/$1 params $2 5 30
 
