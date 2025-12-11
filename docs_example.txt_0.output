@@ -1,0 +1,17 @@
+{
+	"ExecutionMD": {
+		"ExecutionTime": 0.014,
+		"SolutionType": "Optimal",
+		"Solution": 183,
+		"OneSideOfTheCut": [2, 4, 5],
+		"BabNodes": 1,
+		"RootBound": 183.78,
+		"MaxWorkersUsed": 0
+	},
+	"ObjectMD": {
+		"ObjectTypeString": "Graph",
+		"Vertices": 7,
+		"Edges": 9,
+		"Density": 0.429
+	}
+}

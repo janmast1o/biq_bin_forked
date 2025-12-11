@@ -7,7 +7,8 @@ function prepare_MC(rpath,filename)
 
 % a) read general BQP with linear constraints
 instance = sprintf('%s%s',rpath,filename);
-[A,b,c,F] = biqbin2matlab(instance);
+fprintf('%s %s\n', rpath, filename);
+[A,b,c,F] = biqbin2matlab(rpath);
 
 % b) compute penalty parameter and obtain max-cut instance
 [val,upp,feas] = matlab2graphMIN(A,b,c,F,filename);
@@ -17,12 +18,14 @@ instance = sprintf('%s%s',rpath,filename);
 % original problem infeasible, 0 compute optimal cut and check condition 
 % val - maxcut > upp for infeasibility
 
+% Temporarily turned off save offset
+
 % save offset
-fid = fopen('./data/data.txt','w');
-fprintf(fid,'feasible\n%d\n',feas);
-fprintf(fid,'offset\n%f\n',val);
-fprintf(fid,'upp\n%f\n',upp);
-fclose(fid); 
+% fid = fopen('./data/data.txt','w');
+% fprintf(fid,'feasible\n%d\n',feas);
+% fprintf(fid,'offset\n%f\n',val);
+% fprintf(fid,'upp\n%f\n',upp);
+% fclose(fid); 
 
 
 end

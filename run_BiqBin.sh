@@ -12,7 +12,8 @@
 #    mosekpath=/home/users/mesiebenhofe/software/mosek/8/toolbox/r2014a
 #fi
 
-biqbin = /home/mesiebenhofe/Dokumente/01_Dissertation/02_Code/biqbin-expedis
+# biqbin = /home/mesiebenhofe/Dokumente/01_Dissertation/02_Code/biqbin-expedis
+biqbin=/app/submodules/
 mosekpath = mosekpath=/home/users/mesiebenhofe/software/mosek/8/toolbox/r2014a
 
 rpath=$biqbin/Instances/

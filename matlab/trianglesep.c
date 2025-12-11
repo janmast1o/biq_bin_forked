@@ -10,7 +10,9 @@ function [T, gamma] = trianglesep( y, n, maxtri);
 
 #include <math.h>
 #include <stdio.h>
-#include "mex.h"
+// #include "mex.h"
+#include <octave/oct.h>
+#include <octave/mex.h>
 /*#include "heapsort.h"*/
 
 #define MAX_INEQ 20000

@@ -23,7 +23,10 @@ end; end;
 A = [e , w];
 
 instance = sprintf('./data/%s',filename);
-fileID = fopen(instance,'wt');
+fprintf('instance=%s filename=%s\n', instance, filename);
+fileID = fopen(filename,'wt');
+fprintf('n=%d m=%d\n', n, m);
+fprintf('%d %d %.f \n', A')
 fprintf(fileID,'%d %d\n',n,m);
 fprintf(fileID,'%d %d %.f \n',A'); % do I need more decimals %.6f?
 fclose(fileID);

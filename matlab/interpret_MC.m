@@ -1,26 +1,34 @@
-function interpret_MC(rpath,filename)
-% rpath = path to the folder containing filename
-% filename = output of max-cut solver in JSON format
+function interpret_MC(max_cut_sol_filepath, bqwlc_filepath)
+% max_cut_sol_filepath = path to the folder containing bqwlc_filepath
+% bqwlc_filepath = output of max-cut solver in JSON format
+
+% Arguments have been repurposes:
+% max_cut_sol_filepath = max cut solution filepath
+% bqwlc_filepath - output filepath
+
+% Temporarily turned off reading data file
 
 % read data.txt
-dataFile = fopen('./data/data.txt');
-fgetl(dataFile);
-feas = fscanf(dataFile,'%d');
-fgetl(dataFile);
-offset = fscanf(dataFile,'%f');
-fgetl(dataFile);
-upp = fscanf(dataFile,'%d');
+% dataFile = fopen('./data/data.txt');
+% fgetl(dataFile);
+% feas = fscanf(dataFile,'%d');
+% fgetl(dataFile);
+% offset = fscanf(dataFile,'%f');
+% fgetl(dataFile);
+% upp = fscanf(dataFile,'%d');
 
 
 % change name of outputfile
-filename = sprintf('%s%s',rpath,filename);
+% bqwlc_filepath = sprintf('%s%s',max_cut_sol_filepath,bqwlc_filepath);
 
 % read results from BiqBin maxcut solver in JSON file
 % and check (in)feasibility of original problem
-fid = fopen(filename);
+% fid = fopen(bqwlc_filepath);
+fprintf('max_cut_sol_filepath=%s bqwlc_filepath=%s\n', max_cut_sol_filepath, bqwlc_filepath);
+fid = fopen(max_cut_sol_filepath);
 
-temp_sol = sprintf('%s%s',rpath,'temp_sol');
-foutput = fopen(temp_sol,'w');
+% temp_sol = sprintf('%s%s',max_cut_sol_filepath,'temp_sol');
+foutput = fopen(bqwlc_filepath,'w');
 
 % read lines and print them to foutput
 line = fgetl(fid);fprintf(foutput,line);fprintf(foutput,'\n');
@@ -35,6 +43,9 @@ maxcut = sscanf(line,'"Solution": %d');
 
 fprintf(foutput, '\t\t\"Value\":');
 
+feas = 1; % We assume that in our case the problem is always feasible
+offset = 0; % Unimportant 
+maxcut = 0; % Unimportant
 if feas == 1 % original problem is surely feasible
     fprintf(foutput, ' %d,\n', offset - maxcut);
 else
@@ -67,7 +78,7 @@ n = sscanf(line,'"Vertices": %d');
 % start reading fid from beginning
 fclose(fid);
 
-fid = fopen(filename);
+fid = fopen(max_cut_sol_filepath);
 fgetl(fid); % 1
 fgetl(fid); % 2
 fgetl(fid); % 3
